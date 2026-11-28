@@ -1,0 +1,18 @@
+# 塞莉娅工具箱 2.9.4
+
+在 ALCOM 的 **软件包 → 添加存储库** 中填入 [VPM 索引地址](https://api.github.com/repos/momoko-qwq/celiaatelier-toolbox/contents/index.json)。
+
+这个私库使用 GitHub 认证。ALCOM 需要两个仓库请求头。
+
+| 请求头 | 值 |
+|---|---|
+| Accept | application/vnd.github.raw+json |
+| Authorization | Bearer 你的 GitHub 访问令牌 |
+
+使用仅限此仓库、**Contents 只读**的 fine-grained personal access token。令牌填在 ALCOM 的本机配置里。
+
+添加后，在工程的管理软件包界面安装 **CeliaAtelier Toolbox**。本版面向 Unity 2022.3 的 VRChat Avatar 工程，依赖 VRChat SDK Avatars、Modular Avatar 和 NDMF。使用 lilToon 同步功能时，在工程中安装 lilToon。
+
+已经使用 v2.9.3 Unity 安装包的工程可通过 ALCOM 迁移。清单按文件迁移旧工具脚本与内置资源，Avatar、场景、配置和生成的动画仍留在工程 Assets 中。
+
+本版修复了 MA 配置副本覆盖原动画、更新菜单时丢失安装位置、关闭 UV 同步后误改滚动参数，以及播放模式下的 Avatar 记录问题。
