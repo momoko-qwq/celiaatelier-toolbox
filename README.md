@@ -1,4 +1,4 @@
-# 塞莉娅工具箱 2.9.7
+# 塞莉娅工具箱 2.9.8
 
 在 ALCOM 的 **软件包 → 添加存储库** 中填入 [VPM 索引地址](https://api.github.com/repos/momoko-qwq/celiaatelier-toolbox/contents/index.json)。
 
@@ -14,6 +14,12 @@
 添加后，在工程的管理软件包界面安装 **CeliaAtelier Toolbox**。本版面向 Unity 2022.3 的 VRChat Avatar 工程，依赖 VRChat SDK Avatars、Modular Avatar 和 NDMF。使用 lilToon 同步功能时，在工程中安装 lilToon。
 
 已经使用 v2.9.3 Unity 安装包的工程可通过 ALCOM 迁移。清单按文件迁移旧工具脚本与内置资源，Avatar、场景、配置和生成的动画仍留在工程 Assets 中。
+
+## 2.9.8 更新
+
+- 快速切换 Project 目录时跳过短暂停留的封面请求，停止处理已经离开视野的候选。优先取 Unity 生成的缩略图，正常封面无需逐个加载完整 Prefab。材质修复留到操作停下后进行。
+- Hierarchy 的 Avatar 组件检查改为分帧完成，刷新过程中保留上一次完整结果。切换根对象时移除旧标记。项目分类颜色和层级颜色复用缓存。
+- 保留原来的封面设置、拼图、材质修复开关和层级增强选项。Unity 首次生成新资源预览仍需要时间，等待期间保留原图标。
 
 ## 2.9.7 更新
 
