@@ -1,19 +1,32 @@
-# 塞莉娅工具箱 2.9.8
+# 塞莉娅工具箱 2.9.9
 
-在 ALCOM 的 **软件包 → 添加存储库** 中填入 [VPM 索引地址](https://api.github.com/repos/momoko-qwq/celiaatelier-toolbox/contents/index.json)。
+公开 VPM 源地址（适用于 ALCOM / VCC，无需 Token 与额外请求头）：
 
-这个私库使用 GitHub 认证。ALCOM 需要两个仓库请求头。
+`https://momoko-qwq.github.io/celiaatelier-toolbox/index.json`
 
-| 请求头 | 值 |
-|---|---|
-| Accept | application/vnd.github.raw+json |
-| Authorization | Bearer 你的 GitHub 访问令牌 |
+## 在 ALCOM 中安装
 
-使用仅限此仓库、**Contents 只读**的 fine-grained personal access token。令牌填在 ALCOM 的本机配置里。
+1. 打开 ALCOM 的 **软件包 → 添加存储库**（部分版本为 **资源 → 存储库 → 添加存储库**）。
+2. 填入 `https://momoko-qwq.github.io/celiaatelier-toolbox/index.json` 并添加。
+3. 如尚未添加 Modular Avatar / NDMF 源，请同时添加 `https://vpm.nadena.dev/vpm.json`。
+4. 在工程的 **管理软件包** 页面中安装或更新 **CeliaAtelier Toolbox**。
 
-添加后，在工程的管理软件包界面安装 **CeliaAtelier Toolbox**。本版面向 Unity 2022.3 的 VRChat Avatar 工程，依赖 VRChat SDK Avatars、Modular Avatar 和 NDMF。使用 lilToon 同步功能时，在工程中安装 lilToon。
+> 此前使用旧私库地址（`api.github.com/...`）的用户，建议改用上方公开源地址并移除旧的 Authorization / Accept 请求头，避免受 GitHub API 速率限制。
 
-已经使用 v2.9.3 Unity 安装包的工程可通过 ALCOM 迁移。清单按文件迁移旧工具脚本与内置资源，Avatar、场景、配置和生成的动画仍留在工程 Assets 中。
+本版面向 Unity 2022.3 的 VRChat Avatar 工程，依赖 VRChat SDK Avatars、Modular Avatar 和 NDMF。使用 lilToon 材质同步功能时，请在工程中安装 lilToon。
+
+已经使用旧版 `.unitypackage` 的工程可通过 ALCOM 迁移；迁移清单仅替换工具脚本与内置资源，Avatar、场景、配置与生成的动画仍保留在工程 `Assets` 中。
+
+## 2.9.9 更新
+
+- **装饰物姿态适配器（v1.1.0）全面重构前端与核心逻辑**：
+  - **全新 4 步引导式双栏前端**：顶部进度条（选模型 → 选饰品 → 设条件摆姿势 → 生成同步），去掉 AND/OR 程序术语，实时生成大白话中文规则预览；新增「选中去摆姿势」「还原默认」「暂停预览」「↑/↓ 排序」以及位移/旋转/缩放/形态键实时变动摘要。
+  - **移除过度防御拦截**：默认策略改为「接管输出（生效）」并在主界面直接展示重叠与动骨提示（可按需逐项改回跳过，或在高级设置中开启严格模式）；移除恒定跳过的“尝试安全隔离”假选项。
+  - **修复 VRCFury 全局误拦**：不再把 ArmatureLink、SPS、GoGoLoco、MoveMenuItem、内联 `vfClip` 或未解析路径当作全模型通配冲突。
+  - **原生兼容 Modular Avatar 重定位**：不再拦截 `BoneProxy` / `MergeArmature` 下的饰品，移除会阻断路径重定位的逐层静态 `AvatarMask`，并在构建期自动将重定位目标的局部姿态换算到最终骨骼父级空间。
+  - **修复构建期删骨骼报错与状态爆炸**：仅跟踪实际可能切换显隐的父级节点，避免 `MergeArmature` 合并骨架后中断上传与复杂多 AND 条件展开溢出。
+  - **自动裁剪无变化通道与多余形态键**：仅输出实际相对默认姿态发生改变的属性与形态键，且 `Active` / 瞬时 `BlendShape` 的 MA 响应组件在未命中规则时不再覆盖原有衣柜开关或缩胸。
+  - **优化 PhysBone 提示与草稿体验**：不再误报 `Scale`、已开启 `Is Animated` 的动骨和末端叶节点，并提供「一键开启 Is Animated」按钮；编辑当前规则条件/目标时保留场景中正在微调的姿势，彻底消除草稿恢复死循环；`Ctrl+D` 复制模型时同步自动分配独立 ID。
 
 ## 2.9.8 更新
 
