@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>塞莉娅工具箱 · CeliaAtelier Toolbox — VRChat VPM 源</title>
+  <meta name="description" content="塞莉娅工具箱（CeliaAtelier Toolbox）官方公开 VPM 存储库，支持 ALCOM / VCC 一键安装，内置 13 款面向 Unity 2022.3 的 VRChat Avatar 实用工具。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f48fb1'/%3E%3Cstop offset='100%25' stop-color='%23b388eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 14l4.5 13.5L50 32l-13.5 4.5L32 50l-4.5-13.5L14 32l13.5-4.5z' fill='%23fff'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #fdf8fa;
+      --bg-grad-1: rgba(244, 143, 177, 0.16);
+      --bg-grad-2: rgba(179, 136, 235, 0.14);
+      --surface: #ffffff;
+      --surface-soft: #faf2f5;
+      --border: #ecdce3;
+      --border-strong: #dfc5d0;
+      --text: #2a2126;
+      --text-muted: #6c5b63;
+      --accent: #d95d88;
+      --accent-hover: #c44a75;
+      --accent-soft: #fce8f0;
+      --accent-text: #9d2e56;
+      --purple: #7c5cc4;
+      --purple-soft: #f1ecfc;
+      --green: #2d8a5c;
+      --green-soft: #e6f6ee;
+      --shadow-sm: 0 1px 2px rgba(42, 33, 38, 0.04), 0 4px 14px rgba(196, 74, 117, 0.06);
+      --shadow-md: 0 8px 28px rgba(196, 74, 117, 0.11);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --mono: ui-monospace, SFMono-Regular, "Cascadia Code", Consolas, "Liberation Mono", Menlo, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #161316;
+        --bg-grad-1: rgba(244, 143, 177, 0.13);
+        --bg-grad-2: rgba(164, 126, 232, 0.12);
+        --surface: #201b20;
+        --surface-soft: #282128;
+        --border: #362c35;
+        --border-strong: #4a3c48;
+        --text: #f5edf1;
+        --text-muted: #b5a3ac;
+        --accent: #f07ea5;
+        --accent-hover: #f594b5;
+        --accent-soft: rgba(240, 126, 165, 0.16);
+        --accent-text: #ffb3cd;
+        --purple: #b39cf0;
+        --purple-soft: rgba(179, 156, 240, 0.14);
+        --green: #58c991;
+        --green-soft: rgba(88, 201, 145, 0.14);
+        --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+        --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.38);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #161316;
+      --bg-grad-1: rgba(244, 143, 177, 0.13);
+      --bg-grad-2: rgba(164, 126, 232, 0.12);
+      --surface: #201b20;
+      --surface-soft: #282128;
+      --border: #362c35;
+      --border-strong: #4a3c48;
+      --text: #f5edf1;
+      --text-muted: #b5a3ac;
+      --accent: #f07ea5;
+      --accent-hover: #f594b5;
+      --accent-soft: rgba(240, 126, 165, 0.16);
+      --accent-text: #ffb3cd;
+      --purple: #b39cf0;
+      --purple-soft: rgba(179, 156, 240, 0.14);
+      --green: #58c991;
+      --green-soft: rgba(88, 201, 145, 0.14);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(640px 420px at 12% -6%, var(--bg-grad-1), transparent 70%),
+        radial-gradient(680px 440px at 90% 4%, var(--bg-grad-2), transparent 70%);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.2px;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #f48fb1, #b388eb);
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(217, 93, 136, 0.28);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-link {
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--text-muted);
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-link:hover {
+      background: var(--surface-soft);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      border-radius: 9px;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--surface-soft);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 52px 0 36px;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 40px 38px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(480px 260px at 96% 0%, var(--bg-grad-1), transparent 72%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .pill-version {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .pill-public {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .pill-unity {
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.2;
+      letter-spacing: -0.4px;
+    }
+
+    .hero-sub {
+      margin: 0 0 26px;
+      max-width: 700px;
+      font-size: 15.5px;
+      color: var(--text-muted);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.12s, background 0.15s, border-color 0.15s, box-shadow 0.15s;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #e26490, #c85284);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(217, 93, 136, 0.30);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #d75583, #bc4678);
+      box-shadow: 0 8px 22px rgba(217, 93, 136, 0.38);
+    }
+
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+      background: color-mix(in srgb, var(--surface-soft) 70%, var(--accent-soft));
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+    }
+
+    .repo-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 14px;
+    }
+
+    .repo-url-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 280px;
+    }
+
+    .repo-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .repo-code {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--text);
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+
+    .repo-code::-webkit-scrollbar {
+      display: none;
+    }
+
+    .dep-note {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .dep-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--purple-soft);
+      color: var(--purple);
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+
+    .dep-link:hover {
+      text-decoration: none;
+      filter: brightness(0.96);
+    }
+
+    /* Sections */
+    section {
+      padding: 28px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: -0.2px;
+    }
+
+    .section-head p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Install Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      margin-bottom: 12px;
+    }
+
+    .step-card h3 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* Tools Showcase */
+    .group-block {
+      margin-bottom: 22px;
+    }
+
+    .group-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .group-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 12px;
+    }
+
+    .tool-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .tool-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .tool-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .tool-name {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .tool-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      white-space: nowrap;
+    }
+
+    .tool-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* Versions & Changelog */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel h3 {
+      margin: 0 0 14px;
+      font-size: 17px;
+    }
+
+    .changelog-item {
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .changelog-item:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .changelog-ver {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14.5px;
+      margin-bottom: 6px;
+    }
+
+    .changelog-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .changelog-list li {
+      margin-bottom: 5px;
+    }
+
+    .version-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ver-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .ver-row.latest {
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+      background: color-mix(in srgb, var(--accent-soft) 45%, var(--surface));
+    }
+
+    .ver-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .ver-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+
+    .ver-sha {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 210px;
+    }
+
+    .ver-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .notice-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      margin-top: 28px;
+      padding: 26px 0 44px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 16px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 50;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 820px) {
+      .hero-card {
+        padding: 26px 20px;
+      }
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links .hide-sm {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/>
+          </svg>
+        </span>
+        <span>塞莉娅工具箱</span>
+      </a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a class="nav-link hide-sm" href="#install">安装步骤</a>
+        <a class="nav-link" href="#tools">工具一览</a>
+        <a class="nav-link" href="#releases">更新与版本</a>
+        <a class="nav-link" href="https://github.com/momoko-qwq/celiaatelier-toolbox" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-btn" id="themeToggle" type="button" title="切换明暗主题" aria-label="切换明暗主题">
+          <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <div class="hero-content">
+          <div class="badge-row">
+            <span class="pill pill-version" id="heroVersion">最新版本 v2.10.0</span>
+            <span class="pill pill-public">公开免 Token 源</span>
+            <span class="pill pill-unity">Unity 2022.3 · VRChat Avatars</span>
+          </div>
+
+          <h1>塞莉娅工具箱<span style="font-weight:400; color:var(--text-muted); font-size:0.58em; margin-left:10px;">CeliaAtelier Toolbox</span></h1>
+          <p class="hero-sub">
+            面向 VRChat 改模与日常整理的 Unity 编辑器工具集：整合了模型与目录分类、文件夹封面、树形层级高亮、lilToon 材质同步、轮盘换色、饰品姿态适配、动骨合并同步、模型体检与贴图批量压缩共 13 款工具。
+          </p>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="vcc://vpm/addRepo?url=https://momoko-qwq.github.io/celiaatelier-toolbox/index.json">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14M5 12h14"/>
+              </svg>
+              一键添加到 ALCOM / VCC
+            </a>
+            <button class="btn btn-secondary" type="button" id="copyRepoBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              复制 VPM 源地址
+            </button>
+            <a class="btn btn-secondary" id="latestZipBtn" href="https://momoko-qwq.github.io/celiaatelier-toolbox/com.celiaatelier.toolbox-2.10.0.zip">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              下载最新压缩包
+            </a>
+          </div>
+
+          <div class="repo-bar">
+            <div class="repo-url-wrap">
+              <span class="repo-tag">VPM 源</span>
+              <code class="repo-code" id="repoUrlText">https://momoko-qwq.github.io/celiaatelier-toolbox/index.json</code>
+            </div>
+            <button class="btn btn-secondary btn-sm" type="button" id="copyRepoMiniBtn">复制</button>
+          </div>
+
+          <div class="dep-note">
+            <span>前置依赖：VRChat SDK Avatars、Modular Avatar、NDMF（使用材质同步需安装 lilToon）。</span>
+            <a class="dep-link" href="vcc://vpm/addRepo?url=https://vpm.nadena.dev/vpm.json">＋ 一键添加 MA / NDMF 源</a>
+            <button class="btn btn-secondary btn-sm" type="button" id="copyMaBtn" style="padding:4px 9px; font-size:12px;">复制 MA 源地址</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="section-head">
+        <h2>3 步在 ALCOM 中安装</h2>
+        <p>公开静态源无需登录 GitHub、无需 Token 或请求头</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>添加存储库</h3>
+          <p>直接点击上方<strong>「一键添加到 ALCOM / VCC」</strong>；或手动打开 ALCOM 的 <strong>设置 / 软件包 → 存储库 → 添加存储库</strong>，粘贴上方 VPM 源地址。</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>确认依赖源</h3>
+          <p>若工程尚未添加 Modular Avatar 与 NDMF 源，请同时点击上方<strong>「一键添加 MA / NDMF 源」</strong>（<code>vpm.nadena.dev/vpm.json</code>）。</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>安装并打开菜单</h3>
+          <p>在工程的<strong>管理软件包</strong>中搜索 <strong>CeliaAtelier Toolbox</strong> 点击安装。打开 Unity 后即可在顶部菜单 <strong>塞莉娅工具箱</strong> 使用全部工具。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="section-head">
+        <h2>内置 13 款工具一览</h2>
+        <p>Unity 顶部菜单「塞莉娅工具箱」下按使用场景分为 4 组</p>
+      </div>
+
+      <div class="group-block">
+        <h3 class="group-title"><span class="group-dot"></span>整理与视图</h3>
+        <div class="tools-grid">
+          <div class="tool-card">
+            <div class="tool-top"><span class="tool-name">模型层级分类</span></div>
+            <p class="tool-desc">在模型 Hierarchy 内一键生成并维护带花边样式的分类分隔线（头发、衣服、饰品等），支持跨工程预设。</p>
+          </div>
+          <div class="tool-card">
+            <div class="tool-top"><span class="tool-name">项目目录分类</span></div>
+            <p class="tool-desc">为 Assets 根目录建立配色分类文件夹，支持自动扫描归类（带插件路径保护）与拖放快捷导入。</p>
+          </div>
+          <div class="tool-card">
+            <div class="tool-top"><span class="tool-name">文件夹封面</span></div>
+            <p class="tool-desc">在 Project 大图标视图自动显示商品与店铺拼图封面，支持手动指定 Prefab 及一键修复预览紫材质。</p>
+          </div>
+          <div class="tool-card">
+            <div class="tool-top"><span class="tool-name">层级视图增强</span><span class="tool-badge">2.10 优化</span></div>
+            <p class="tool-desc">树形父子分支线与层级着色，右侧显示三角面数与动骨/形态键/异常图标，支持自动跟随模型与实时预览。</p>
+          </div>
+          <div class="tool-card">
+            <div class="tool-top"><span class="tool-name">场景自动备份</span></div>
+            <p class="tool-desc">定时或手动为当前场景保存滚动 3 份安全副本到 <code>Assets/SceneAutoBackups</code>，防止误改丢进度。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="group-block">
+        <h3 class="group-title"><span class="group-dot" style="background:var(--purple);"></span>材质与外观</h3>
+        <div class="tools-grid">
+          <div class="tool-card">
+            <div class="tool-top"><span class="tool-name">lilToon 材质同步</span></div>
+            <p class="tool-desc">按外观分组（阴影、边缘光、MatCap、轮廓线等）或完整属性将源材质同步到多个目标材质，默认保留各自贴图与 UV。</p>
+          </div>
+          <div class="tool-card">
+            <div class="tool-top"><span class="tool-name">轮盘材质切换</span></div>
+            <p class="tool-desc">用表格集中管理多部位与多配色材质，支持场景内实时预览并一键生成 Modular Avatar 轮盘换色菜单。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="group-block">
+        <h3 class="group-title"><span class="group-dot" style="background:#e59752;"></span>饰品、动画与动骨</h3>
+        <div class="tools-grid">
+          <div class="tool-card">
+            <div class="tool-top"><span class="tool-name">饰品姿态适配</span></div>
+            <p class="tool-desc">切换衣服或头发时自动调整发饰、帽子等的位置/角度/缩放/显隐/形态键，兼容 MA 骨骼重定位与 VRCFury。</p>
+          </div>
+          <div class="tool-card">
+            <div class="tool-top"><span class="tool-name">形态键动画写入</span></div>
+            <p class="tool-desc">将当前非 0 形态键安全写入 <code>.anim</code>，自动避开嘴型、眨眼与视线控制曲线，可清理多余 0 值曲线。</p>
+          </div>
+          <div class="tool-card">
+            <div class="tool-top"><span class="tool-name">动骨合并</span></div>
+            <p class="tool-desc">扫描同一父级下参数一致的多条 PhysBone 并安全合并为单个组件，合并前检查动画引用并支持 Ctrl+Z 撤回。</p>
+          </div>
+          <div class="tool-card">
+            <div class="tool-top"><span class="tool-name">建模动骨同步</span></div>
+            <p class="tool-desc">按骨骼名把原始头发上的动骨与碰撞体参数一键同步到改模或拼接后的新头发上。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="group-block">
+        <h3 class="group-title"><span class="group-dot" style="background:var(--green);"></span>体检与优化</h3>
+        <div class="tools-grid">
+          <div class="tool-card">
+            <div class="tool-top"><span class="tool-name">模型体检</span><span class="tool-badge">2.10 重构</span></div>
+            <p class="tool-desc">支持全模型（含隐藏衣柜与动画换色贴图）及当前穿着双口径体检，带短板限制、动骨碰撞检测统计与官方评级。</p>
+          </div>
+          <div class="tool-card">
+            <div class="tool-top"><span class="tool-name">贴图批量压缩</span></div>
+            <p class="tool-desc">一键列出模型用到的全部贴图并按分辨率/体积排序，批量调整尺寸上限、压缩质量与平台格式，支持撤回。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="releases">
+      <div class="section-head">
+        <h2>更新日志与版本列表</h2>
+        <p>版本列表实时读取自 <code>index.json</code></p>
+      </div>
+      <div class="split-grid">
+        <div class="panel">
+          <h3>近期更新</h3>
+
+          <div class="changelog-item">
+            <div class="changelog-ver">
+              <span>v2.10.0</span>
+              <span class="tool-badge">最新</span>
+            </div>
+            <ul class="changelog-list">
+              <li>统一「塞莉娅工具箱」全部 13 个工具命名，按使用场景整理为 4 大分组。</li>
+              <li>全面精简各工具前端与大白话文案，对齐 <code>lilToon 材质同步</code> 的原生清爽风格（原版材质同步界面保持不变）。</li>
+              <li><strong>层级视图增强升级</strong>：改用真树形 <code>├─ / └─</code> 连线、色条不再挡图标、新增自动跟随模型开关及内置实时预览与真实图标图例。</li>
+              <li><strong>模型体检重构</strong>：默认统计全模型（含隐藏衣柜与换色动画贴图）并可切回“仅当前穿着”，新增木桶短板限制、动骨碰撞检测/粒子总数/布料/总骨骼数扣分及拉分短板提示。</li>
+            </ul>
+          </div>
+
+          <div class="changelog-item">
+            <div class="changelog-ver"><span>v2.9.9</span></div>
+            <ul class="changelog-list">
+              <li>重构饰品姿态适配核心：移除过度防御拦截、修复 VRCFury 全局误拦、原生兼容 MA BoneProxy / MergeArmature 骨骼重定位，仅输出真实变化通道。</li>
+              <li>转为公开免 Token VPM 源并启用 GitHub Pages 托管。</li>
+            </ul>
+          </div>
+
+          <div class="changelog-item">
+            <div class="changelog-ver"><span>v2.9.7 – v2.9.8</span></div>
+            <ul class="changelog-list">
+              <li>新增「文件夹封面」与预览紫材质自动修复，优化 Project / Hierarchy 分帧缓存，消除快速切换目录时的卡顿。</li>
+            </ul>
+          </div>
+
+          <div class="notice-box">
+            <strong>从旧版 <code>.unitypackage</code> 迁移：</strong>直接在 ALCOM 中安装即可平滑迁移；迁移清单只替换工具脚本，不会删除你的 Avatar、场景、预设或生成的动画。若此前配置过旧私库 <code>api.github.com</code> 地址，请替换为本页公开源并移除旧 Token 请求头。
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>可用版本</h3>
+          <div class="version-list" id="versionList">
+            <div class="ver-row latest">
+              <div class="ver-meta">
+                <div class="ver-title">v2.10.0 <span class="tool-badge">最新</span></div>
+                <span class="ver-sha">正在读取 index.json…</span>
+              </div>
+              <div class="ver-actions">
+                <a class="btn btn-secondary btn-sm" href="https://momoko-qwq.github.io/celiaatelier-toolbox/com.celiaatelier.toolbox-2.10.0.zip">ZIP</a>
+              </div>
+            </div>
+          </div>
+          <div class="notice-box" id="depSummary">
+            包名：<code>com.celiaatelier.toolbox</code><br/>
+            支持环境：Unity 2022.3（VRChat Avatars 3.x）
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>塞莉娅工具箱 · CeliaAtelier Toolbox</div>
+      <div style="display:flex; gap:16px; flex-wrap:wrap;">
+        <a href="./index.json" target="_blank" rel="noopener">查看 index.json</a>
+        <a href="https://github.com/momoko-qwq/celiaatelier-toolbox" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var REPO_URL = "https://momoko-qwq.github.io/celiaatelier-toolbox/index.json";
+      var MA_URL = "https://vpm.nadena.dev/vpm.json";
+
+      var toastEl = document.getElementById("toast");
+      var toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("show");
+        }, 2200);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(successMsg);
+          }, function () {
+            fallbackCopy(text, successMsg);
+          });
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(successMsg);
+        } catch (e) {
+          showToast("复制失败，请手动选中上方链接复制");
+        }
+        document.body.removeChild(ta);
+      }
+
+      document.getElementById("copyRepoBtn").addEventListener("click", function () {
+        copyText(REPO_URL, "已复制 VPM 源地址");
+      });
+      document.getElementById("copyRepoMiniBtn").addEventListener("click", function () {
+        copyText(REPO_URL, "已复制 VPM 源地址");
+      });
+      document.getElementById("copyMaBtn").addEventListener("click", function () {
+        copyText(MA_URL, "已复制 Modular Avatar / NDMF 源地址");
+      });
+
+      // Theme switcher
+      var rootEl = document.documentElement;
+      var savedTheme = localStorage.getItem("celia_theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        rootEl.setAttribute("data-theme", savedTheme);
+      }
+
+      function isCurrentlyDark() {
+        var explicit = rootEl.getAttribute("data-theme");
+        if (explicit === "dark") return true;
+        if (explicit === "light") return false;
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      }
+
+      function syncThemeIcon() {
+        var icon = document.getElementById("themeIcon");
+        if (!icon) return;
+        if (isCurrentlyDark()) {
+          icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+        } else {
+          icon.innerHTML = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>';
+        }
+      }
+      syncThemeIcon();
+
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var next = isCurrentlyDark() ? "light" : "dark";
+        rootEl.setAttribute("data-theme", next);
+        localStorage.setItem("celia_theme", next);
+        syncThemeIcon();
+      });
+
+      // Semver descending sort
+      function compareVer(a, b) {
+        var pa = a.split(".").map(function (x) { return parseInt(x, 10) || 0; });
+        var pb = b.split(".").map(function (x) { return parseInt(x, 10) || 0; });
+        for (var i = 0; i < Math.max(pa.length, pb.length); i++) {
+          var diff = (pb[i] || 0) - (pa[i] || 0);
+          if (diff !== 0) return diff;
+        }
+        return 0;
+      }
+
+      // Dynamically load versions from ./index.json
+      fetch("./index.json", { cache: "no-cache" })
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          var pkg = data && data.packages && data.packages["com.celiaatelier.toolbox"];
+          if (!pkg || !pkg.versions) return;
+          var versions = Object.keys(pkg.versions).sort(compareVer);
+          if (versions.length === 0) return;
+
+          var latestVer = versions[0];
+          var latestInfo = pkg.versions[latestVer];
+          document.getElementById("heroVersion").textContent = "最新版本 v" + latestVer;
+          if (latestInfo && latestInfo.url) {
+            document.getElementById("latestZipBtn").href = latestInfo.url;
+          }
+
+          var listEl = document.getElementById("versionList");
+          listEl.innerHTML = "";
+          versions.forEach(function (ver, idx) {
+            var info = pkg.versions[ver] || {};
+            var row = document.createElement("div");
+            row.className = "ver-row" + (idx === 0 ? " latest" : "");
+
+            var meta = document.createElement("div");
+            meta.className = "ver-meta";
+
+            var title = document.createElement("div");
+            title.className = "ver-title";
+            title.textContent = "v" + ver;
+            if (idx === 0) {
+              var badge = document.createElement("span");
+              badge.className = "tool-badge";
+              badge.textContent = "最新";
+              title.appendChild(badge);
+            }
+            meta.appendChild(title);
+
+            if (info.zipSHA256) {
+              var sha = document.createElement("span");
+              sha.className = "ver-sha";
+              sha.title = "SHA-256: " + info.zipSHA256;
+              sha.textContent = "SHA256: " + info.zipSHA256.slice(0, 14) + "…";
+              meta.appendChild(sha);
+            }
+
+            var actions = document.createElement("div");
+            actions.className = "ver-actions";
+
+            if (info.zipSHA256) {
+              var copyShaBtn = document.createElement("button");
+              copyShaBtn.type = "button";
+              copyShaBtn.className = "btn btn-secondary btn-sm";
+              copyShaBtn.textContent = "SHA";
+              copyShaBtn.title = "复制完整 SHA-256 校验码";
+              copyShaBtn.addEventListener("click", (function (hash, v) {
+                return function () { copyText(hash, "已复制 v" + v + " 的 SHA-256"); };
+              })(info.zipSHA256, ver));
+              actions.appendChild(copyShaBtn);
+            }
+
+            if (info.url) {
+              var dl = document.createElement("a");
+              dl.className = "btn btn-secondary btn-sm";
+              dl.href = info.url;
+              dl.textContent = "下载 ZIP";
+              actions.appendChild(dl);
+            }
+
+            row.appendChild(meta);
+            row.appendChild(actions);
+            listEl.appendChild(row);
+          });
+
+          if (latestInfo && latestInfo.vpmDependencies) {
+            var deps = Object.keys(latestInfo.vpmDependencies).map(function (k) {
+              return "<code>" + k + " " + latestInfo.vpmDependencies[k] + "</code>";
+            }).join("<br/>");
+            document.getElementById("depSummary").innerHTML =
+              "<strong>包 ID：</strong><code>com.celiaatelier.toolbox</code><br/>" +
+              "<strong>Unity 版本：</strong>" + (latestInfo.unity || "2022.3") + "<br/>" +
+              "<strong>VPM 依赖：</strong><br/>" + deps;
+          }
+        })
+        .catch(function () {
+          // Keep static fallback if opened via file://
+        });
+    })();
+  </script>
+</body>
+</html>
