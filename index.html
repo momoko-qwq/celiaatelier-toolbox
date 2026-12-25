@@ -743,7 +743,7 @@
       <div class="hero-card">
         <div class="hero-content">
           <div class="badge-row">
-            <span class="pill pill-version" id="heroVersion">最新版本 v2.10.0</span>
+            <span class="pill pill-version" id="heroVersion">最新版本 v2.10.1</span>
             <span class="pill pill-public">公开免 Token 源</span>
             <span class="pill pill-unity">Unity 2022.3 · VRChat Avatars</span>
           </div>
@@ -766,7 +766,7 @@
               </svg>
               复制 VPM 源地址
             </button>
-            <a class="btn btn-secondary" id="latestZipBtn" href="https://momoko-qwq.github.io/celiaatelier-toolbox/com.celiaatelier.toolbox-2.10.0.zip">
+            <a class="btn btn-secondary" id="latestZipBtn" href="https://momoko-qwq.github.io/celiaatelier-toolbox/com.celiaatelier.toolbox-2.10.1.zip">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
               </svg>
@@ -855,8 +855,8 @@
             <p class="tool-desc">按外观分组（阴影、边缘光、MatCap、轮廓线等）或完整属性将源材质同步到多个目标材质，默认保留各自贴图与 UV。</p>
           </div>
           <div class="tool-card">
-            <div class="tool-top"><span class="tool-name">轮盘材质切换</span></div>
-            <p class="tool-desc">用表格集中管理多部位与多配色材质，支持场景内实时预览并一键生成 Modular Avatar 轮盘换色菜单。</p>
+            <div class="tool-top"><span class="tool-name">轮盘材质切换</span><span class="tool-badge">2.10.1 重构</span></div>
+            <p class="tool-desc">拖入部位自动识别模型，支持拖入多个材质或材质文件夹自动生成配色并带缩略图与滑块实时预览，一键生成 MA 轮盘。</p>
           </div>
         </div>
       </div>
@@ -891,8 +891,8 @@
             <p class="tool-desc">支持全模型（含隐藏衣柜与动画换色贴图）及当前穿着双口径体检，带短板限制、动骨碰撞检测统计与官方评级。</p>
           </div>
           <div class="tool-card">
-            <div class="tool-top"><span class="tool-name">贴图批量压缩</span></div>
-            <p class="tool-desc">一键列出模型用到的全部贴图并按分辨率/体积排序，批量调整尺寸上限、压缩质量与平台格式，支持撤回。</p>
+            <div class="tool-top"><span class="tool-name">贴图批量压缩</span><span class="tool-badge">2.10.1 升级</span></div>
+            <p class="tool-desc">实时显示导入后显存与压缩体积前后对比，支持含换色动画贴图、一键预设、仅缩小不放大及独立平台覆盖，支持撤回。</p>
           </div>
         </div>
       </div>
@@ -909,9 +909,18 @@
 
           <div class="changelog-item">
             <div class="changelog-ver">
-              <span>v2.10.0</span>
+              <span>v2.10.1</span>
               <span class="tool-badge">最新</span>
             </div>
+            <ul class="changelog-list">
+              <li><strong>轮盘材质切换全面重构</strong>：打开即用无需先建配置（首次生成自动保存，支持一键“继续编辑”并自动匹配场景模型）；改为带材质缩略图的纵向配色列表，支持直接拖入多个材质或整个材质文件夹自动生成配色与预览。</li>
+              <li><strong>贴图批量压缩修复与升级</strong>：显示导入后的真实分辨率、显存（VRAM）与压缩前后节省对比；修复仅改单平台误改全局及反向放大小图 Bug；新增含换色动画扫描与一键预设。</li>
+              <li><strong>形态键、动骨与日常工具修复</strong>：修复形态键短词误杀并支持手动勾选/新建动画；动骨合并仅扫当前模型动画告别卡顿并支持浮点容差与中文差异；建模动骨同步支持手动拖入目标骨骼；层级分类原地更新不打乱顺序；场景备份内置历史列表一键定位/打开；清理重复旧菜单。</li>
+            </ul>
+          </div>
+
+          <div class="changelog-item">
+            <div class="changelog-ver"><span>v2.10.0</span></div>
             <ul class="changelog-list">
               <li>统一「塞莉娅工具箱」全部 13 个工具命名，按使用场景整理为 4 大分组。</li>
               <li>全面精简各工具前端与大白话文案，对齐 <code>lilToon 材质同步</code> 的原生清爽风格（原版材质同步界面保持不变）。</li>
@@ -945,11 +954,11 @@
           <div class="version-list" id="versionList">
             <div class="ver-row latest">
               <div class="ver-meta">
-                <div class="ver-title">v2.10.0 <span class="tool-badge">最新</span></div>
+                <div class="ver-title">v2.10.1 <span class="tool-badge">最新</span></div>
                 <span class="ver-sha">正在读取 index.json…</span>
               </div>
               <div class="ver-actions">
-                <a class="btn btn-secondary btn-sm" href="https://momoko-qwq.github.io/celiaatelier-toolbox/com.celiaatelier.toolbox-2.10.0.zip">ZIP</a>
+                <a class="btn btn-secondary btn-sm" href="https://momoko-qwq.github.io/celiaatelier-toolbox/com.celiaatelier.toolbox-2.10.1.zip">ZIP</a>
               </div>
             </div>
           </div>
