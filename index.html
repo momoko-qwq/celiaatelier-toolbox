@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>塞莉娅工具箱 · CeliaAtelier Toolbox — VRChat VPM 源</title>
-  <meta name="description" content="塞莉娅工具箱（CeliaAtelier Toolbox）官方公开 VPM 存储库，支持 ALCOM / VCC 一键安装，内置 13 款面向 Unity 2022.3 的 VRChat Avatar 实用工具。" />
+  <meta name="description" content="塞莉娅工具箱（CeliaAtelier Toolbox）官方公开 VPM 存储库，支持 ALCOM / VCC 一键安装，内置 14 款面向 Unity 2022.3 的 VRChat Avatar 实用工具。" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f48fb1'/%3E%3Cstop offset='100%25' stop-color='%23b388eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 14l4.5 13.5L50 32l-13.5 4.5L32 50l-4.5-13.5L14 32l13.5-4.5z' fill='%23fff'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -743,14 +743,14 @@
       <div class="hero-card">
         <div class="hero-content">
           <div class="badge-row">
-            <span class="pill pill-version" id="heroVersion">最新版本 v2.10.1</span>
+            <span class="pill pill-version" id="heroVersion">最新版本 v2.11.0</span>
             <span class="pill pill-public">公开免 Token 源</span>
             <span class="pill pill-unity">Unity 2022.3 · VRChat Avatars</span>
           </div>
 
           <h1>塞莉娅工具箱<span style="font-weight:400; color:var(--text-muted); font-size:0.58em; margin-left:10px;">CeliaAtelier Toolbox</span></h1>
           <p class="hero-sub">
-            面向 VRChat 改模与日常整理的 Unity 编辑器工具集：整合了模型与目录分类、文件夹封面、树形层级高亮、lilToon 材质同步、轮盘换色、饰品姿态适配、动骨合并同步、模型体检与贴图批量压缩共 13 款工具。
+            面向 VRChat 改模与日常整理的 Unity 编辑器工具集：整合了模型与目录分类、文件夹封面、树形层级高亮、批量截图、lilToon 材质同步、轮盘换色、饰品姿态适配、动骨合并同步、模型体检与贴图批量压缩共 14 款工具。
           </p>
 
           <div class="cta-row">
@@ -766,7 +766,7 @@
               </svg>
               复制 VPM 源地址
             </button>
-            <a class="btn btn-secondary" id="latestZipBtn" href="https://momoko-qwq.github.io/celiaatelier-toolbox/com.celiaatelier.toolbox-2.10.1.zip">
+            <a class="btn btn-secondary" id="latestZipBtn" href="https://momoko-qwq.github.io/celiaatelier-toolbox/com.celiaatelier.toolbox-2.11.0.zip">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
               </svg>
@@ -817,7 +817,7 @@
 
     <section id="tools">
       <div class="section-head">
-        <h2>内置 13 款工具一览</h2>
+        <h2>内置 14 款工具一览</h2>
         <p>Unity 顶部菜单「塞莉娅工具箱」下按使用场景分为 4 组</p>
       </div>
 
@@ -843,6 +843,10 @@
           <div class="tool-card">
             <div class="tool-top"><span class="tool-name">场景自动备份</span></div>
             <p class="tool-desc">定时或手动为当前场景保存滚动 3 份安全副本到 <code>Assets/SceneAutoBackups</code>，防止误改丢进度。</p>
+          </div>
+          <div class="tool-card">
+            <div class="tool-top"><span class="tool-name">批量截图</span><span class="tool-badge">2.11.0 新增</span></div>
+            <p class="tool-desc">锁定当前 Scene 视角，混排场景物体与项目预制体逐个拍摄并自动复制整组图片，支持左上角编号、单张重拍与对比拼图一键 Ctrl+V 粘贴到 QQ / 微信。</p>
           </div>
         </div>
       </div>
@@ -909,8 +913,18 @@
 
           <div class="changelog-item">
             <div class="changelog-ver">
-              <span>v2.10.1</span>
+              <span>v2.11.0</span>
               <span class="tool-badge">最新</span>
+            </div>
+            <ul class="changelog-list">
+              <li><strong>新增「批量截图」工具</strong>：固定当前 Scene 视角与统一分辨率，支持场景物体与项目预制体混排逐个拍摄（拍完恢复原状态、临时预制体零残留），自动复制到剪贴板在 QQ / 微信按一次 <code>Ctrl+V</code> 粘贴整组独立图片。</li>
+              <li><strong>自动编号、单独重拍与对比拼图</strong>：默认左上角标注 <code>01/02/03…</code>（可随时开关），预览区支持放大、一键定位原对象、原位固定机位重拍、勾选多张复制及按原编号排成对比拼图复制。</li>
+            </ul>
+          </div>
+
+          <div class="changelog-item">
+            <div class="changelog-ver">
+              <span>v2.10.1</span>
             </div>
             <ul class="changelog-list">
               <li><strong>轮盘材质切换全面重构</strong>：打开即用无需先建配置（首次生成自动保存，支持一键“继续编辑”并自动匹配场景模型）；改为带材质缩略图的纵向配色列表，支持直接拖入多个材质或整个材质文件夹自动生成配色与预览。</li>
@@ -954,11 +968,11 @@
           <div class="version-list" id="versionList">
             <div class="ver-row latest">
               <div class="ver-meta">
-                <div class="ver-title">v2.10.1 <span class="tool-badge">最新</span></div>
+                <div class="ver-title">v2.11.0 <span class="tool-badge">最新</span></div>
                 <span class="ver-sha">正在读取 index.json…</span>
               </div>
               <div class="ver-actions">
-                <a class="btn btn-secondary btn-sm" href="https://momoko-qwq.github.io/celiaatelier-toolbox/com.celiaatelier.toolbox-2.10.1.zip">ZIP</a>
+                <a class="btn btn-secondary btn-sm" href="https://momoko-qwq.github.io/celiaatelier-toolbox/com.celiaatelier.toolbox-2.11.0.zip">ZIP</a>
               </div>
             </div>
           </div>
